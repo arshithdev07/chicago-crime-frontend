@@ -80,10 +80,10 @@ export class CrimesComponent implements OnInit {
 
   groupCrimesByDistrict() {
     let date = this.selectedYear + "-01-01";
-    this.http.get(`${this.apiUrl}/crimeCount?crimeDate=${date}`)
+    this.http.get<Array<{ label: string; data: number }>>(`${this.apiUrl}/crimeCount?crimeDate=${date}`)
     .subscribe(crimesCount => {
       console.log("Crime Count ",crimesCount);
-      const items: Object[] = crimesCount;
+      const items = crimesCount;
       
       var districtArray: string[] = items.map(item => item['label']);
       const numberList: number[] = items.map(item => item['data']);
